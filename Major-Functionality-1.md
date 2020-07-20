@@ -1,0 +1,11 @@
+**Purpose of part 1:**
+
+The major purpose being reading in both the configuration file and region file, while also taking in the time limit and refresh rate of the simulation. Make a way to store the information gathered from the configuration and region file and making it easy to being accessed and manipulated in further parts. The lesser being outputting the initial state of the simulation with the correct formatting.
+
+**Storage and maintenance:**
+
+The over arching storage is the class made to hold the info for all functions to be able to access the information with ease. Inside the class's private would have four integers, a string, and a two dimensional character array. These would store the information of the time limit, refresh rate, region file name, the initial simulation state and the amount of rows and columns for said array. Due to the code being broken into multiple files, when a syntax error occurs it can either be traced to being the cause of a certain function or even a problem with the parameters in the header file. This gives less time to trouble shooting and more to coding the actual functions.
+
+**Functionality:**
+
+In the Loadin function the file name for the config file is prompted for, using ifstream the file is opened and getline is used to take in the info with a string. With the .find() function of the string is used and saved to find the place that marks where the info should start saving at, Substr() is used for this. However, for the timelimit and refresh rate stringstream is used to convert the string into an integer and saved. Inside the LoadRegion function the region file name taken from the configuration file is used to open the region file with ifstream. Now in a while loop with getline for a string as the parameter every line is taken in. With every loop in an if-statement checking if this is the first line of code else the old array is put into a temp array and deleted. Then inside a nested for-loop a new row and column is allocated into the two dimensional array with the old temp array with the old characters put back into it along with the new characters taken in. In the Print function a nested for loop with the parameters of 0 to either the Row or Column is made and traverses the two dimensional array couting every character with every row having a new line after for correct formatting.
